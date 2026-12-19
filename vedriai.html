@@ -159,7 +159,7 @@
         radial-gradient(ellipse 85% 55% at 50% 0%, var(--bg-glow-1) 0%, transparent 65%),
         linear-gradient(180deg, var(--surface-2) 0%, var(--bg) 100%);
       backdrop-filter: blur(10px);
-      padding: 24px 18px; align-items: center; justify-content: center; overflow-y: auto;
+      padding: 18px 16px; align-items: center; justify-content: center; overflow-y: auto;
     }
     .auth-screen.active { display: flex; }
     .auth-card {
@@ -167,8 +167,8 @@
       background: var(--surface);
       border: 1px solid var(--border-strong);
       box-shadow: 0 28px 80px rgba(0, 0, 0, 0.45);
-      border-radius: 28px; padding: 26px 22px; backdrop-filter: blur(22px);
-      display: flex; flex-direction: column; gap: 15px; animation: fadeIn 0.28s ease;
+      border-radius: 26px; padding: 20px 20px 18px; backdrop-filter: blur(22px);
+      display: flex; flex-direction: column; gap: 10px; animation: fadeIn 0.28s ease;
     }
     .auth-close-btn {
       position: absolute; top: 14px; right: 14px;
@@ -176,23 +176,25 @@
       border: 1px solid var(--border); background: var(--input-bg);
       color: var(--text); display: grid; place-items: center; cursor: pointer;
     }
-    .auth-head { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 8px; }
-    .auth-logo-box { width: 70px; height: 70px; border-radius: 22px; background: var(--surface-2); border: 1px solid var(--border-strong); box-shadow: 0 12px 32px var(--accent-glow); display: grid; place-items: center; }
-    .auth-logo-box svg { width: 48px; height: 48px; stroke: none !important; }
-    .auth-head h2 { font-size: 1.45rem; letter-spacing: 0.18em; font-weight: 800; color: var(--text); }
+    .auth-head { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 5px; }
+    .auth-logo-box { width: 64px; height: 64px; border-radius: 20px; background: var(--surface-2); border: 1px solid var(--border-strong); box-shadow: 0 12px 32px var(--accent-glow); display: grid; place-items: center; }
+    .auth-logo-box svg { width: 44px; height: 44px; stroke: none !important; }
+    .auth-head h2 { font-size: 1.4rem; letter-spacing: 0.18em; font-weight: 800; color: var(--text); }
     .auth-head h2 span { color: var(--accent); }
-    .auth-head p { font-size: 0.82rem; color: var(--muted); }
+    .auth-head p { font-size: 0.8rem; color: var(--muted); }
     .google-btn {
-      width: 100%; padding: 13px 14px; border-radius: 14px; border: 1px solid var(--border-strong);
-      background: var(--input-bg); color: var(--text); font-weight: 700; font-size: 0.9rem;
+      width: 100%; padding: 11px 14px; border-radius: 14px; border: 1px solid var(--border-strong);
+      background: var(--input-bg); color: var(--text); font-weight: 700; font-size: 0.88rem;
       display: flex; align-items: center; justify-content: center; gap: 10px; cursor: pointer;
     }
-    .divider { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.14em; }
+    .divider { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.14em; margin-top: 2px; }
     .divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: var(--border); }
-    .auth-form { display: flex; flex-direction: column; gap: 12px; }
-    .confirm-field[hidden] { display: none; }
-    .auth-error { font-size: 0.78rem; color: #ff5563; min-height: 18px; }
-    .auth-footer-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .auth-form { display: flex; flex-direction: column; gap: 9px; }
+    .auth-error { font-size: 0.76rem; color: #ff5563; line-height: 1.25; }
+    .auth-error:empty { display: none; }
+    .auth-status-ok { font-size: 0.76rem; color: var(--green); line-height: 1.25; }
+    .auth-status-ok:empty { display: none; }
+    .auth-footer-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 2px; }
     .link-btn { background: none; border: none; color: var(--accent); font-size: 0.78rem; font-weight: 600; cursor: pointer; }
 
     header { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; background: var(--header-bg); backdrop-filter: blur(8px); }
@@ -291,8 +293,8 @@
     .orb-card.active span { color: var(--accent-light); }
 
     .api-form { padding: 4px 18px 16px; display: flex; flex-direction: column; gap: 12px; }
-    .field label { display: block; font-size: 0.72rem; color: var(--muted); margin-bottom: 6px; letter-spacing: 0.06em; text-transform: uppercase; }
-    .field input { width: 100%; padding: 11px 13px; border-radius: 12px; border: 1px solid var(--border-strong); background: var(--input-bg); color: var(--text); font-size: 0.88rem; outline: none; }
+    .field label { display: block; font-size: 0.7rem; color: var(--muted); margin-bottom: 4px; letter-spacing: 0.06em; text-transform: uppercase; }
+    .field input { width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border-strong); background: var(--input-bg); color: var(--text); font-size: 0.88rem; outline: none; }
     .field input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
 
     .custom-select { position: relative; }
@@ -307,7 +309,7 @@
     .select-option.selected .radio-dot::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
 
     .api-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .save-btn { flex: 1; padding: 12px 14px; border-radius: 12px; border: none; background: linear-gradient(135deg, var(--accent-light), var(--accent)); color: var(--on-accent); font-weight: 700; font-size: 0.86rem; cursor: pointer; }
+    .save-btn { flex: 1; padding: 11px 14px; border-radius: 12px; border: none; background: linear-gradient(135deg, var(--accent-light), var(--accent)); color: var(--on-accent); font-weight: 700; font-size: 0.88rem; cursor: pointer; }
 
     .switch { position: relative; width: 44px; height: 24px; flex-shrink: 0; }
     .switch input { opacity: 0; width: 0; height: 0; }
@@ -407,7 +409,7 @@
           </svg>
         </div>
         <h2>VEDR<span>I</span> AI</h2>
-        <p id="authSubtitle">Login Vedri AI Account to access workspace &amp; history</p>
+        <p id="authSubtitle">Login to access workspace &amp; history</p>
       </div>
 
       <button type="button" class="google-btn" id="googleLoginBtn">
@@ -417,9 +419,9 @@
         <span>Continue with Google</span>
       </button>
 
-      <div class="divider" id="authDivider">Login Vedri AI Account</div>
+      <div class="divider" id="authDivider">Login</div>
 
-      <form class="auth-form" id="emailAuthForm">
+      <form class="auth-form" id="emailAuthForm" data-mode="login">
         <div class="field">
           <label for="authEmail">Username</label>
           <input
@@ -436,16 +438,17 @@
           <label for="authPassword">Password</label>
           <input type="password" id="authPassword" placeholder="Password" required autocomplete="current-password" />
         </div>
-        <div class="field confirm-field" id="confirmPasswordField" hidden>
+        <div class="field" id="confirmPasswordField" style="display:none;">
           <label for="authConfirmPassword">Confirm Password</label>
           <input type="password" id="authConfirmPassword" placeholder="Confirm Password" autocomplete="new-password" />
         </div>
         <div class="auth-error" id="authError"></div>
-        <button type="submit" class="save-btn" id="authSubmitBtn">Login Vedri AI Account</button>
+        <div class="auth-status-ok" id="authSuccess"></div>
+        <button type="submit" class="save-btn" id="authSubmitBtn">Login</button>
       </form>
 
       <div class="auth-footer-row">
-        <button type="button" class="link-btn" id="toggleAuthMode">CREATE VEDRI AI ACCOUNT</button>
+        <button type="button" class="link-btn" id="toggleAuthMode">Create Account</button>
         <button type="button" class="link-btn" id="skipAuthBtn">Continue as Guest</button>
       </div>
     </div>
@@ -808,17 +811,31 @@
     const userBadge = document.getElementById('userBadge');
     const logoutBtn = document.getElementById('logoutBtn');
 
+    const SESSION_KEY = 'vedri_v3_session';
+    const USERS_KEY = 'vedri_v3_users';
+
+    const legacyUsers = localStorage.getItem('vedri_users');
+    if (legacyUsers && !localStorage.getItem(USERS_KEY)) {
+      localStorage.setItem(USERS_KEY, legacyUsers);
+    }
+    localStorage.removeItem('vedri_session');
+
     function getSession() {
-      try { return JSON.parse(localStorage.getItem('vedri_session') || 'null'); } catch (_) { return null; }
+      try { return JSON.parse(localStorage.getItem(SESSION_KEY) || 'null'); } catch (_) { return null; }
+    }
+    function setSession(sessionObj) {
+      localStorage.setItem(SESSION_KEY, JSON.stringify(sessionObj));
+    }
+    function clearSession() {
+      localStorage.removeItem(SESSION_KEY);
     }
     function isLoggedInUser() {
       const s = getSession();
       return Boolean(s && (s.provider === 'vedri' || s.provider === 'google'));
     }
     function promptLoginForProtectedAction(reasonText) {
-      authError.textContent = reasonText || 'Please login to run commands or use Live Mic.';
-      isSignUpMode = false;
-      syncAuthModeUI();
+      setAuthMode('login');
+      authError.textContent = reasonText || 'Guest users cannot run commands. Please login first.';
       authScreen.classList.add('active');
     }
 
@@ -853,14 +870,16 @@
       }, 460);
     }, 1500);
 
-    let isSignUpMode = false;
+    let authMode = 'login';
     const emailAuthForm = document.getElementById('emailAuthForm');
     const authEmailInput = document.getElementById('authEmail');
-    const authConfirmPasswordInput = document.getElementById('authConfirmPassword');
+    const authPasswordInput = document.getElementById('authPassword');
     const confirmPasswordField = document.getElementById('confirmPasswordField');
+    const authConfirmPasswordInput = document.getElementById('authConfirmPassword');
     const authError = document.getElementById('authError');
-    const toggleAuthMode = document.getElementById('toggleAuthMode');
+    const authSuccess = document.getElementById('authSuccess');
     const authSubmitBtn = document.getElementById('authSubmitBtn');
+    const toggleAuthModeBtn = document.getElementById('toggleAuthMode');
     const authDivider = document.getElementById('authDivider');
     const authSubtitle = document.getElementById('authSubtitle');
     const idRegex = /^[a-z0-9._]{3,32}$/i;
@@ -872,38 +891,56 @@
       }
     });
 
-    function syncAuthModeUI() {
-      authDivider.textContent = isSignUpMode ? 'Create Vedri AI Account' : 'Login Vedri AI Account';
-      authSubtitle.textContent = isSignUpMode
-        ? 'Create your Vedri AI account to save workspace & history'
-        : 'Login Vedri AI Account to access workspace & history';
-      authSubmitBtn.textContent = isSignUpMode ? 'Create Account' : 'Login Vedri AI Account';
-      toggleAuthMode.textContent = isSignUpMode ? 'Login Vedri AI Account' : 'CREATE VEDRI AI ACCOUNT';
-      confirmPasswordField.hidden = !isSignUpMode;
-      authConfirmPasswordInput.required = isSignUpMode;
-      if (!isSignUpMode) authConfirmPasswordInput.value = '';
-    }
-    syncAuthModeUI();
-
-    toggleAuthMode.addEventListener('click', () => {
-      isSignUpMode = !isSignUpMode;
+    function setAuthMode(mode) {
+      authMode = mode === 'create' ? 'create' : 'login';
+      emailAuthForm.dataset.mode = authMode;
       authError.textContent = '';
-      syncAuthModeUI();
+      authSuccess.textContent = '';
+      const isCreate = authMode === 'create';
+      confirmPasswordField.style.display = isCreate ? 'block' : 'none';
+      authConfirmPasswordInput.required = isCreate;
+      authPasswordInput.autocomplete = isCreate ? 'new-password' : 'current-password';
+      if (isCreate) {
+        authDivider.textContent = 'Create Account';
+        authSubtitle.textContent = 'Create a new account (registration only)';
+        authSubmitBtn.textContent = 'Create Account';
+        toggleAuthModeBtn.textContent = 'Login';
+      } else {
+        authDivider.textContent = 'Login';
+        authSubtitle.textContent = 'Login to access workspace & history';
+        authSubmitBtn.textContent = 'Login';
+        toggleAuthModeBtn.textContent = 'Create Account';
+      }
+    }
+    setAuthMode('login');
+
+    toggleAuthModeBtn.addEventListener('click', () => {
+      setAuthMode(authMode === 'login' ? 'create' : 'login');
     });
 
     document.getElementById('closeAuthBtn').addEventListener('click', () => {
       if (!getSession()) {
-        localStorage.setItem('vedri_session', JSON.stringify({ provider: 'guest', id: '', label: 'GUEST' }));
+        setSession({ provider: 'guest', id: '', label: 'GUEST' });
         syncUserBadge();
       }
       openHomeAfterAuth();
     });
 
+    document.getElementById('skipAuthBtn').addEventListener('click', () => {
+      authError.textContent = '';
+      authSuccess.textContent = '';
+      setSession({ provider: 'guest', id: '', label: 'GUEST' });
+      syncUserBadge();
+      openHomeAfterAuth();
+    });
+
     emailAuthForm.addEventListener('submit', (e) => {
       e.preventDefault();
+      authError.textContent = '';
+      authSuccess.textContent = '';
+
       const idVal = authEmailInput.value.trim().toLowerCase();
-      const pass = document.getElementById('authPassword').value;
-      const confirmPass = authConfirmPasswordInput.value;
+      const pass = authPasswordInput.value;
       if (!idRegex.test(idVal)) {
         authError.textContent = 'Username must be 3-32 characters and use only a-z, 0-9, _ or .';
         return;
@@ -912,61 +949,66 @@
         authError.textContent = 'Password must be at least 6 characters long.';
         return;
       }
-      if (isSignUpMode && pass !== confirmPass) {
-        authError.textContent = 'Password and Confirm Password do not match.';
-        return;
-      }
-      const users = JSON.parse(localStorage.getItem('vedri_users') || '{}');
+
+      const users = JSON.parse(localStorage.getItem(USERS_KEY) || '{}');
       const encodedPass = btoa(unescape(encodeURIComponent(pass)));
 
-      if (isSignUpMode) {
+      if (authMode === 'create') {
+        if (authConfirmPasswordInput.value !== pass) {
+          authError.textContent = 'Passwords do not match.';
+          return;
+        }
         if (users[idVal]) {
-          authError.textContent = 'This username already exists. Please login.';
+          authError.textContent = 'Username already exists. Switch to Login.';
           return;
         }
         users[idVal] = encodedPass;
-        localStorage.setItem('vedri_users', JSON.stringify(users));
-      } else {
-        if (!users[idVal]) {
-          authError.textContent = 'Username not found. Click CREATE VEDRI AI ACCOUNT first.';
-          return;
-        }
-        if (users[idVal] !== encodedPass) {
-          authError.textContent = 'Incorrect username or password.';
-          return;
-        }
+        localStorage.setItem(USERS_KEY, JSON.stringify(users));
+        authConfirmPasswordInput.value = '';
+        authPasswordInput.value = '';
+        addHistory('Created Account', idVal);
+        setAuthMode('login');
+        authEmailInput.value = idVal;
+        authSuccess.textContent = `Account "${idVal}" created. Now login with your password.`;
+        return;
       }
 
-      authError.textContent = '';
-      localStorage.setItem('vedri_session', JSON.stringify({ provider: 'vedri', id: idVal, label: idVal.toUpperCase() }));
+      if (!users[idVal]) {
+        authError.textContent = 'Account not found. Click "Create Account" first.';
+        return;
+      }
+      if (users[idVal] !== encodedPass) {
+        authError.textContent = 'Incorrect username or password.';
+        return;
+      }
+
+      setSession({ provider: 'vedri', id: idVal, label: idVal.toUpperCase() });
       syncUserBadge();
       openHomeAfterAuth();
-      addHistory('Logged in to Vedri AI Account', idVal);
+      addHistory('Logged in', idVal);
     });
 
     document.getElementById('googleLoginBtn').addEventListener('click', () => {
+      const current = getSession();
+      if (current && current.provider === 'vedri') {
+        authError.textContent = `Already signed in as ${current.label}. Logout first to switch to Google.`;
+        return;
+      }
       authError.textContent = '';
-      localStorage.setItem('vedri_session', JSON.stringify({ provider: 'google', id: 'google.user', label: 'GOOGLE USER' }));
+      authSuccess.textContent = '';
+      setSession({ provider: 'google', id: 'google.user', label: 'GOOGLE USER' });
       syncUserBadge();
       openHomeAfterAuth();
       addHistory('Signed in with Google', 'Vedri AI connected');
     });
 
-    document.getElementById('skipAuthBtn').addEventListener('click', () => {
-      authError.textContent = '';
-      localStorage.setItem('vedri_session', JSON.stringify({ provider: 'guest', id: '', label: 'GUEST' }));
-      syncUserBadge();
-      openHomeAfterAuth();
-    });
-
     logoutBtn.addEventListener('click', () => {
       const wasLoggedIn = isLoggedInUser();
-      localStorage.removeItem('vedri_session');
+      clearSession();
       isListening = false;
       liveMicBtn.classList.remove('listening');
-      isSignUpMode = false;
+      setAuthMode('login');
       authError.textContent = wasLoggedIn ? 'You have been logged out.' : '';
-      syncAuthModeUI();
       syncUserBadge();
       document.body.classList.add('app-locked');
       authScreen.classList.add('active');

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="gold">
+<html lang="en" data-theme="white">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
@@ -64,7 +64,7 @@
       --bg-glow-1: rgba(79, 70, 229, 0.09);
       --bg-glow-2: rgba(168, 85, 247, 0.06);
       --header-bg: linear-gradient(180deg, rgba(246, 244, 239, 0.94) 0%, rgba(246, 244, 239, 0) 100%);
-      --surface: rgba(255, 255, 255, 0.88);
+      --surface: rgba(255, 255, 255, 0.92);
       --surface-2: rgba(241, 245, 249, 0.96);
       --nav-bg: rgba(255, 255, 255, 0.92);
       --dropdown-bg: #ffffff;
@@ -72,8 +72,8 @@
       --accent-light: #6366f1;
       --accent-dark: #3730a3;
       --accent-glow: rgba(79, 70, 229, 0.22);
-      --border: rgba(79, 70, 229, 0.14);
-      --border-strong: rgba(79, 70, 229, 0.35);
+      --border: rgba(79, 70, 229, 0.20);
+      --border-strong: rgba(79, 70, 229, 0.38);
       --text: #1e293b;
       --muted: #64748b;
       --on-accent: #ffffff;
@@ -103,10 +103,17 @@
       transition: background-color 0.25s ease, color 0.25s ease;
     }
 
+    body.app-locked header,
+    body.app-locked .view,
+    body.app-locked .bottom-nav-wrap {
+      visibility: hidden;
+      pointer-events: none;
+    }
+
     .splash-screen {
       position: fixed; inset: 0; z-index: 120;
-      background-color: var(--bg);
-      background-image: var(--splash-bg);
+      background: var(--bg) !important;
+      background-image: var(--splash-bg) !important;
       opacity: 1;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       gap: 18px;
@@ -147,11 +154,12 @@
 
     .auth-screen {
       display: none; position: fixed; inset: 0; z-index: 90;
-      background-color: var(--bg);
+      background: var(--bg);
       background-image:
         radial-gradient(ellipse 85% 55% at 50% 0%, var(--bg-glow-1) 0%, transparent 65%),
         linear-gradient(180deg, var(--surface-2) 0%, var(--bg) 100%);
-      padding: 28px 22px; align-items: center; justify-content: center; overflow-y: auto;
+      backdrop-filter: blur(10px);
+      padding: 24px 18px; align-items: center; justify-content: center; overflow-y: auto;
     }
     .auth-screen.active { display: flex; }
     .auth-card {
@@ -159,26 +167,33 @@
       background: var(--surface);
       border: 1px solid var(--border-strong);
       box-shadow: 0 28px 80px rgba(0, 0, 0, 0.45);
-      border-radius: 28px; padding: 28px 22px; backdrop-filter: blur(22px);
-      display: flex; flex-direction: column; gap: 16px; animation: fadeIn 0.35s ease;
+      border-radius: 28px; padding: 26px 22px; backdrop-filter: blur(22px);
+      display: flex; flex-direction: column; gap: 15px; animation: fadeIn 0.28s ease;
+    }
+    .auth-close-btn {
+      position: absolute; top: 14px; right: 14px;
+      width: 34px; height: 34px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--input-bg);
+      color: var(--text); display: grid; place-items: center; cursor: pointer;
     }
     .auth-head { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 8px; }
-    .auth-logo-box { width: 74px; height: 74px; border-radius: 22px; background: var(--surface-2); border: 1px solid var(--border-strong); box-shadow: 0 12px 32px var(--accent-glow); display: grid; place-items: center; }
-    .auth-logo-box svg { width: 52px; height: 52px; stroke: none !important; }
-    .auth-head h2 { font-size: 1.5rem; letter-spacing: 0.18em; font-weight: 800; color: var(--text); }
+    .auth-logo-box { width: 70px; height: 70px; border-radius: 22px; background: var(--surface-2); border: 1px solid var(--border-strong); box-shadow: 0 12px 32px var(--accent-glow); display: grid; place-items: center; }
+    .auth-logo-box svg { width: 48px; height: 48px; stroke: none !important; }
+    .auth-head h2 { font-size: 1.45rem; letter-spacing: 0.18em; font-weight: 800; color: var(--text); }
     .auth-head h2 span { color: var(--accent); }
     .auth-head p { font-size: 0.82rem; color: var(--muted); }
     .google-btn {
-      width: 100%; padding: 13px 14px; border-radius: 14px; border: 1px solid var(--border);
+      width: 100%; padding: 13px 14px; border-radius: 14px; border: 1px solid var(--border-strong);
       background: var(--input-bg); color: var(--text); font-weight: 700; font-size: 0.9rem;
       display: flex; align-items: center; justify-content: center; gap: 10px; cursor: pointer;
     }
     .divider { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.14em; }
     .divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: var(--border); }
     .auth-form { display: flex; flex-direction: column; gap: 12px; }
+    .confirm-field[hidden] { display: none; }
     .auth-error { font-size: 0.78rem; color: #ff5563; min-height: 18px; }
     .auth-footer-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-    .link-btn { background: none; border: none; color: var(--accent-light); font-size: 0.78rem; font-weight: 600; cursor: pointer; }
+    .link-btn { background: none; border: none; color: var(--accent); font-size: 0.78rem; font-weight: 600; cursor: pointer; }
 
     header { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; background: var(--header-bg); backdrop-filter: blur(8px); }
     .brand { display: flex; align-items: center; gap: 11px; }
@@ -277,8 +292,8 @@
 
     .api-form { padding: 4px 18px 16px; display: flex; flex-direction: column; gap: 12px; }
     .field label { display: block; font-size: 0.72rem; color: var(--muted); margin-bottom: 6px; letter-spacing: 0.06em; text-transform: uppercase; }
-    .field input { width: 100%; padding: 11px 13px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.04); color: var(--text); font-size: 0.88rem; outline: none; }
-    .field input:focus { border-color: var(--accent); }
+    .field input { width: 100%; padding: 11px 13px; border-radius: 12px; border: 1px solid var(--border-strong); background: var(--input-bg); color: var(--text); font-size: 0.88rem; outline: none; }
+    .field input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
 
     .custom-select { position: relative; }
     .select-trigger { width: 100%; padding: 11px 13px; border-radius: 12px; border: 1px solid var(--border); background: var(--input-bg); color: var(--text); font-size: 0.88rem; font-weight: 500; display: flex; align-items: center; justify-content: space-between; cursor: pointer; }
@@ -349,7 +364,7 @@
     .ui-svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
   </style>
 </head>
-<body>
+<body class="app-locked">
 
   <div class="splash-screen" id="splashScreen" aria-hidden="true">
     <div class="splash-stage">
@@ -359,8 +374,8 @@
         <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="splashGrad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#f6e29c" />
-              <stop offset="100%" stop-color="#d4af37" />
+              <stop offset="0%" stop-color="#6366f1" />
+              <stop offset="100%" stop-color="#4f46e5" />
             </linearGradient>
           </defs>
           <path d="M5 18H36L72 85L56 110Z" fill="url(#splashGrad)" stroke="none" />
@@ -374,15 +389,16 @@
     <div class="splash-bar"></div>
   </div>
 
-  <div class="auth-screen" id="authScreen">
+  <div class="auth-screen" id="authScreen" role="dialog" aria-modal="true" aria-labelledby="authDivider">
     <div class="auth-card">
+      <button type="button" class="auth-close-btn" id="closeAuthBtn" aria-label="Close login">✕</button>
       <div class="auth-head">
         <div class="auth-logo-box">
           <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
             <defs>
               <linearGradient id="authGrad" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#f6e29c" />
-                <stop offset="100%" stop-color="#d4af37" />
+                <stop offset="0%" stop-color="#6366f1" />
+                <stop offset="100%" stop-color="#4f46e5" />
               </linearGradient>
             </defs>
             <path d="M5 18H36L72 85L56 110Z" fill="url(#authGrad)" stroke="none" />
@@ -391,7 +407,7 @@
           </svg>
         </div>
         <h2>VEDR<span>I</span> AI</h2>
-        <p>Sign in to access your AI workspace &amp; history</p>
+        <p id="authSubtitle">Login Vedri AI Account to access workspace &amp; history</p>
       </div>
 
       <button type="button" class="google-btn" id="googleLoginBtn">
@@ -401,23 +417,35 @@
         <span>Continue with Google</span>
       </button>
 
-      <div class="divider">or Gmail &amp; Password</div>
+      <div class="divider" id="authDivider">Login Vedri AI Account</div>
 
       <form class="auth-form" id="emailAuthForm">
         <div class="field">
-          <label for="authEmail">Gmail Address</label>
-          <input type="email" id="authEmail" placeholder="name@gmail.com" required autocomplete="email" />
+          <label for="authEmail">Username</label>
+          <input
+            type="text"
+            id="authEmail"
+            placeholder="Username"
+            required
+            autocomplete="username"
+            pattern="[a-zA-Z0-9._]{3,32}"
+            maxlength="32"
+          />
         </div>
         <div class="field">
           <label for="authPassword">Password</label>
-          <input type="password" id="authPassword" placeholder="Enter your password" required autocomplete="current-password" />
+          <input type="password" id="authPassword" placeholder="Password" required autocomplete="current-password" />
+        </div>
+        <div class="field confirm-field" id="confirmPasswordField" hidden>
+          <label for="authConfirmPassword">Confirm Password</label>
+          <input type="password" id="authConfirmPassword" placeholder="Confirm Password" autocomplete="new-password" />
         </div>
         <div class="auth-error" id="authError"></div>
-        <button type="submit" class="save-btn" id="authSubmitBtn">Sign In</button>
+        <button type="submit" class="save-btn" id="authSubmitBtn">Login Vedri AI Account</button>
       </form>
 
       <div class="auth-footer-row">
-        <button type="button" class="link-btn" id="toggleAuthMode">Create Gmail Account</button>
+        <button type="button" class="link-btn" id="toggleAuthMode">CREATE VEDRI AI ACCOUNT</button>
         <button type="button" class="link-btn" id="skipAuthBtn">Continue as Guest</button>
       </div>
     </div>
@@ -429,8 +457,8 @@
         <svg class="vedri-logo" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="vedriRedline" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#f6e29c" />
-              <stop offset="100%" stop-color="#d4af37" />
+              <stop offset="0%" stop-color="#6366f1" />
+              <stop offset="100%" stop-color="#4f46e5" />
             </linearGradient>
           </defs>
           <path d="M5 18H36L72 85L56 110Z" fill="url(#vedriRedline)" stroke="none" />
@@ -440,7 +468,7 @@
       </div>
       <div>
         <div class="brand-name">VEDR<span>I</span> AI</div>
-        <div class="brand-tag" id="themeTag">Solar Gold</div>
+        <div class="brand-tag" id="themeTag">Pearl White</div>
       </div>
     </div>
     <div class="status-badge">
@@ -449,7 +477,7 @@
     </div>
   </header>
 
-  <section class="view active" id="view-home">
+  <section class="view" id="view-home">
     <div class="hero-orb-section">
       <div class="orb-stage" id="heroOrb">
         <canvas id="heroOrbCanvas" width="420" height="420"></canvas>
@@ -589,21 +617,21 @@
           <small>Created &amp; Engineered By</small>
           <strong>VISHAL SAHANI</strong>
         </div>
-        <button type="button" class="pill-btn" id="logoutBtn">Switch Account</button>
+        <button type="button" class="pill-btn" id="logoutBtn">Login</button>
       </div>
     </div>
 
     <div class="panel">
       <div class="panel-title">Theme</div>
       <div class="theme-grid">
-        <button class="theme-chip active" data-set-theme="gold" data-label="Solar Gold">
-          <span class="swatch gold"></span><span>Gold</span>
+        <button class="theme-chip active" data-set-theme="white" data-label="Pearl White">
+          <span class="swatch white"></span><span>White</span>
         </button>
         <button class="theme-chip" data-set-theme="black" data-label="Midnight Black">
           <span class="swatch black"></span><span>Black</span>
         </button>
-        <button class="theme-chip" data-set-theme="white" data-label="Pearl White">
-          <span class="swatch white"></span><span>White</span>
+        <button class="theme-chip" data-set-theme="gold" data-label="Solar Gold">
+          <span class="swatch gold"></span><span>Gold</span>
         </button>
       </div>
     </div>
@@ -778,10 +806,38 @@
     const splashScreen = document.getElementById('splashScreen');
     const authScreen = document.getElementById('authScreen');
     const userBadge = document.getElementById('userBadge');
+    const logoutBtn = document.getElementById('logoutBtn');
+
+    function getSession() {
+      try { return JSON.parse(localStorage.getItem('vedri_session') || 'null'); } catch (_) { return null; }
+    }
+    function isLoggedInUser() {
+      const s = getSession();
+      return Boolean(s && (s.provider === 'vedri' || s.provider === 'google'));
+    }
+    function promptLoginForProtectedAction(reasonText) {
+      authError.textContent = reasonText || 'Please login to run commands or use Live Mic.';
+      isSignUpMode = false;
+      syncAuthModeUI();
+      authScreen.classList.add('active');
+    }
+
+    function switchView(id) {
+      views.forEach(v => v.classList.toggle('active', v.id === id));
+      navItems.forEach(n => n.classList.toggle('active', n.dataset.view === id));
+    }
+
+    function openHomeAfterAuth() {
+      document.body.classList.remove('app-locked');
+      authScreen.classList.remove('active');
+      switchView('view-home');
+    }
 
     function syncUserBadge() {
-      const session = JSON.parse(localStorage.getItem('vedri_session') || 'null');
+      const session = getSession();
+      const loggedIn = isLoggedInUser();
       userBadge.textContent = session ? session.label : 'AGENT READY';
+      logoutBtn.textContent = loggedIn ? 'Logout' : 'Login';
     }
     syncUserBadge();
 
@@ -789,78 +845,131 @@
       splashScreen.classList.add('hide');
       setTimeout(() => {
         splashScreen.classList.add('done');
-        const session = JSON.parse(localStorage.getItem('vedri_session') || 'null');
-        if (!session) authScreen.classList.add('active');
+        if (isLoggedInUser()) {
+          openHomeAfterAuth();
+        } else {
+          authScreen.classList.add('active');
+        }
       }, 460);
     }, 1500);
 
     let isSignUpMode = false;
     const emailAuthForm = document.getElementById('emailAuthForm');
+    const authEmailInput = document.getElementById('authEmail');
+    const authConfirmPasswordInput = document.getElementById('authConfirmPassword');
+    const confirmPasswordField = document.getElementById('confirmPasswordField');
     const authError = document.getElementById('authError');
     const toggleAuthMode = document.getElementById('toggleAuthMode');
     const authSubmitBtn = document.getElementById('authSubmitBtn');
-    const gmailRegex = /^[a-z0-9._%+-]+@gmail\.com$/;
+    const authDivider = document.getElementById('authDivider');
+    const authSubtitle = document.getElementById('authSubtitle');
+    const idRegex = /^[a-z0-9._]{3,32}$/i;
+
+    authEmailInput.addEventListener('input', () => {
+      const cleaned = authEmailInput.value.replace(/[^a-zA-Z0-9._]/g, '');
+      if (authEmailInput.value !== cleaned) {
+        authEmailInput.value = cleaned;
+      }
+    });
+
+    function syncAuthModeUI() {
+      authDivider.textContent = isSignUpMode ? 'Create Vedri AI Account' : 'Login Vedri AI Account';
+      authSubtitle.textContent = isSignUpMode
+        ? 'Create your Vedri AI account to save workspace & history'
+        : 'Login Vedri AI Account to access workspace & history';
+      authSubmitBtn.textContent = isSignUpMode ? 'Create Account' : 'Login Vedri AI Account';
+      toggleAuthMode.textContent = isSignUpMode ? 'Login Vedri AI Account' : 'CREATE VEDRI AI ACCOUNT';
+      confirmPasswordField.hidden = !isSignUpMode;
+      authConfirmPasswordInput.required = isSignUpMode;
+      if (!isSignUpMode) authConfirmPasswordInput.value = '';
+    }
+    syncAuthModeUI();
 
     toggleAuthMode.addEventListener('click', () => {
       isSignUpMode = !isSignUpMode;
-      authSubmitBtn.textContent = isSignUpMode ? 'Create Account' : 'Sign In';
-      toggleAuthMode.textContent = isSignUpMode ? 'Already have account? Sign In' : 'Create Gmail Account';
       authError.textContent = '';
+      syncAuthModeUI();
+    });
+
+    document.getElementById('closeAuthBtn').addEventListener('click', () => {
+      if (!getSession()) {
+        localStorage.setItem('vedri_session', JSON.stringify({ provider: 'guest', id: '', label: 'GUEST' }));
+        syncUserBadge();
+      }
+      openHomeAfterAuth();
     });
 
     emailAuthForm.addEventListener('submit', (e) => {
       e.preventDefault();
-      const email = document.getElementById('authEmail').value.trim().toLowerCase();
+      const idVal = authEmailInput.value.trim().toLowerCase();
       const pass = document.getElementById('authPassword').value;
-      if (!gmailRegex.test(email)) {
-        authError.textContent = 'Please enter a valid @gmail.com address.';
+      const confirmPass = authConfirmPasswordInput.value;
+      if (!idRegex.test(idVal)) {
+        authError.textContent = 'Username must be 3-32 characters and use only a-z, 0-9, _ or .';
         return;
       }
       if (pass.length < 6) {
         authError.textContent = 'Password must be at least 6 characters long.';
         return;
       }
+      if (isSignUpMode && pass !== confirmPass) {
+        authError.textContent = 'Password and Confirm Password do not match.';
+        return;
+      }
       const users = JSON.parse(localStorage.getItem('vedri_users') || '{}');
       const encodedPass = btoa(unescape(encodeURIComponent(pass)));
 
       if (isSignUpMode) {
-        if (users[email]) {
-          authError.textContent = 'This Gmail account already exists. Please sign in.';
+        if (users[idVal]) {
+          authError.textContent = 'This username already exists. Please login.';
           return;
         }
-        users[email] = encodedPass;
+        users[idVal] = encodedPass;
         localStorage.setItem('vedri_users', JSON.stringify(users));
       } else {
-        if (!users[email]) {
-          authError.textContent = 'Account not found. Please create a Gmail account first.';
+        if (!users[idVal]) {
+          authError.textContent = 'Username not found. Click CREATE VEDRI AI ACCOUNT first.';
           return;
         }
-        if (users[email] !== encodedPass) {
-          authError.textContent = 'Incorrect Gmail or password.';
+        if (users[idVal] !== encodedPass) {
+          authError.textContent = 'Incorrect username or password.';
           return;
         }
       }
 
       authError.textContent = '';
-      localStorage.setItem('vedri_session', JSON.stringify({ provider: 'gmail', email, label: email.split('@')[0].toUpperCase() }));
+      localStorage.setItem('vedri_session', JSON.stringify({ provider: 'vedri', id: idVal, label: idVal.toUpperCase() }));
       syncUserBadge();
-      authScreen.classList.remove('active');
-      addHistory('Signed in via Gmail', email);
+      openHomeAfterAuth();
+      addHistory('Logged in to Vedri AI Account', idVal);
     });
 
     document.getElementById('googleLoginBtn').addEventListener('click', () => {
-      localStorage.setItem('vedri_session', JSON.stringify({ provider: 'google', email: 'google.user@gmail.com', label: 'GOOGLE USER' }));
-      syncUserBadge(); authScreen.classList.remove('active');
-      addHistory('Signed in with Google', 'Account connected');
+      authError.textContent = '';
+      localStorage.setItem('vedri_session', JSON.stringify({ provider: 'google', id: 'google.user', label: 'GOOGLE USER' }));
+      syncUserBadge();
+      openHomeAfterAuth();
+      addHistory('Signed in with Google', 'Vedri AI connected');
     });
 
     document.getElementById('skipAuthBtn').addEventListener('click', () => {
-      localStorage.setItem('vedri_session', JSON.stringify({ provider: 'guest', email: '', label: 'GUEST' }));
-      syncUserBadge(); authScreen.classList.remove('active');
+      authError.textContent = '';
+      localStorage.setItem('vedri_session', JSON.stringify({ provider: 'guest', id: '', label: 'GUEST' }));
+      syncUserBadge();
+      openHomeAfterAuth();
     });
 
-    document.getElementById('logoutBtn').addEventListener('click', () => {
-      localStorage.removeItem('vedri_session'); syncUserBadge(); authScreen.classList.add('active');
+    logoutBtn.addEventListener('click', () => {
+      const wasLoggedIn = isLoggedInUser();
+      localStorage.removeItem('vedri_session');
+      isListening = false;
+      liveMicBtn.classList.remove('listening');
+      isSignUpMode = false;
+      authError.textContent = wasLoggedIn ? 'You have been logged out.' : '';
+      syncAuthModeUI();
+      syncUserBadge();
+      document.body.classList.add('app-locked');
+      authScreen.classList.add('active');
     });
 
     const HISTORY_KEY = 'vedri_history_v2';
@@ -919,7 +1028,7 @@
 
     function getThemeColors() {
       const s = getComputedStyle(root);
-      return { accent: s.getPropertyValue('--accent').trim() || '#d4af37', light: s.getPropertyValue('--accent-light').trim() || '#f6e29c' };
+      return { accent: s.getPropertyValue('--accent').trim() || '#4f46e5', light: s.getPropertyValue('--accent-light').trim() || '#6366f1' };
     }
     function updateLogoTheme() {
       const c = getThemeColors();
@@ -1067,7 +1176,7 @@
       localStorage.setItem('vedri_theme', theme); localStorage.setItem('vedri_theme_label', label);
       updateLogoTheme();
     }
-    applyTheme(localStorage.getItem('vedri_theme') || 'gold', localStorage.getItem('vedri_theme_label') || 'Solar Gold');
+    applyTheme(localStorage.getItem('vedri_theme') || 'white', localStorage.getItem('vedri_theme_label') || 'Pearl White');
     themeChips.forEach(chip => chip.addEventListener('click', () => applyTheme(chip.dataset.setTheme, chip.dataset.label)));
 
     const selectTrigger = document.getElementById('selectTrigger'), selectMenu = document.getElementById('selectMenu');
@@ -1102,6 +1211,10 @@
       });
     });
     document.getElementById('runToolBtn').addEventListener('click', () => {
+      if (!isLoggedInUser()) {
+        promptLoginForProtectedAction('Guest users cannot run AI tools. Please login first.');
+        return;
+      }
       const promptText = toolPromptInput.value.trim();
       if (!promptText) { toolOutput.textContent = 'Please enter a prompt or code first.'; return; }
       const hasKey = Boolean(localStorage.getItem('vedri_api_key'));
@@ -1110,8 +1223,11 @@
     });
     document.getElementById('clearToolBtn').addEventListener('click', () => { toolPromptInput.value = ''; toolOutput.textContent = 'Ready. Select any AI tool and run your prompt.'; });
 
-    function switchView(id) { views.forEach(v => v.classList.toggle('active', v.id === id)); navItems.forEach(n => n.classList.toggle('active', n.dataset.view === id)); }
     function toggleLive() {
+      if (!isLoggedInUser()) {
+        promptLoginForProtectedAction('Guest users cannot turn on Live Mic. Please login first.');
+        return;
+      }
       isListening = !isListening; liveMicBtn.classList.toggle('listening', isListening);
       orbStatus.textContent = isListening ? 'Listening... speak a command' : 'Tap Orb or Live Mic';
       if (isListening) switchView('view-home');
@@ -1121,13 +1237,23 @@
 
     document.getElementById('commandForm').addEventListener('submit', (e) => {
       e.preventDefault();
+      if (!isLoggedInUser()) {
+        promptLoginForProtectedAction('Guest users cannot run commands. Please login first.');
+        return;
+      }
       const input = document.getElementById('commandInput'), val = input.value.trim();
       if (!val) return;
       orbStatus.textContent = `Queued: ${val}`; addHistory(val, 'Executed via command bar'); input.value = '';
     });
 
     document.querySelectorAll('[data-run]').forEach(el => {
-      el.addEventListener('click', () => { switchView('view-home'); orbStatus.textContent = el.dataset.run; addHistory(el.dataset.run, 'Quick automation'); });
+      el.addEventListener('click', () => {
+        if (!isLoggedInUser()) {
+          promptLoginForProtectedAction('Guest users cannot run automations. Please login first.');
+          return;
+        }
+        switchView('view-home'); orbStatus.textContent = el.dataset.run; addHistory(el.dataset.run, 'Quick automation');
+      });
     });
   </script>
 </body>
